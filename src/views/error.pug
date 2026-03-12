@@ -1,0 +1,12 @@
+extends layout
+
+block content
+  .container.mt-5
+    h1 Something went wrong
+    h2= message || 'An unexpected error occurred.'
+    
+    if error && error.stack
+      pre.bg-light.p-3.mt-4
+        code= error.stack
+    
+    a.btn.btn-primary.mt-3(href='/') Return to Home

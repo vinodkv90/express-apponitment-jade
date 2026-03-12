@@ -1,0 +1,64 @@
+extends ../layout
+
+block content
+  .container.mt-5
+    // Back Link
+    .mb-4
+      a.text-decoration-none(href='/doctors') &larr; Back to Doctors List
+
+    .row
+      .col-md-4
+        .card.shadow
+          if doctor.profile_image
+            img.card-img-top(src=doctor.profile_image, alt=doctor.name, style="max-height: 400px; object-fit: cover;")
+          else
+            img.card-img-top(src='https://via.placeholder.com/400', alt='Doctor', style="max-height: 400px; object-fit: cover;")
+          .card-body
+            h3.card-title= doctor.name
+            h5.text-muted= doctor.specialization
+            hr
+            p.mb-1 
+              i.fw-bold Experience: 
+              | #{doctor.experience} years
+            p.mb-1 
+              i.fw-bold Consultation Fee: 
+              | $#{doctor.consultation_fee}
+            
+            if doctor.bio
+              hr
+              h6 About Doctor
+              p.small.text-muted= doctor.bio
+
+      .col-md-8
+        .card.shadow
+          .card-header.bg-primary.text-white
+            h4.mb-0 Book an Appointment
+          .card-body
+            form.mb-4(action=`/doctors/${doctor.id}`, method='GET')
+              label.form-label Select Date
+              .input-group
+                input.form-control(type='date', name='date', value=selectedDate, min=new Date().toISOString().split('T')[0], required=true)
+                button.btn.btn-outline-secondary(type='submit') View Slots
+
+            hr
+
+            if availableSlots && availableSlots.length > 0
+              h5.mb-3 Available Slots for #{selectedDate}
+              form(action='/appointments/book', method='POST')
+                input(type='hidden', name='_csrf', value=csrfToken)
+                input(type='hidden', name='doctorId', value=doctor.id)
+                input(type='hidden', name='date', value=selectedDate)
+                
+                .row.g-2
+                  each slot in availableSlots
+                    .col-4.col-md-3
+                      input.btn-check(type='radio', name='time', id=`slot-${slot}`, value=slot, autocomplete='off', required)
+                      label.btn.btn-outline-success.w-100(for=`slot-${slot}`)= slot.substring(0, 5)
+                
+                .mt-4
+                  if user
+                    button.btn.btn-primary.w-100(type='submit') Confirm Booking
+                  else
+                    a.btn.btn-warning.w-100(href='/auth/login') Login to Book
+            else
+              .alert.alert-warning No slots available for the selected date. Please choose another date.

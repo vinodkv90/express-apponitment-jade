@@ -1,0 +1,97 @@
+extends ../layout
+
+block content
+  .container.mt-5
+    h2 Dashboard
+    p.lead Welcome, #{user.name}
+
+    .row.mt-4
+      // Main Content: Appointments
+      .col-md-8
+        .card.shadow.mb-4
+          .card-header.bg-primary.text-white
+            h5.mb-0 Upcoming Appointments
+          .card-body
+            if upcomingAppointments && upcomingAppointments.length > 0
+              .table-responsive
+                table.table.table-hover
+                  thead
+                    tr
+                      th Doctor
+                      th Specialization
+                      th Date
+                      th Time
+                      th Action
+                  tbody
+                    each apt in upcomingAppointments
+                      tr
+                        td= apt.doctor_name
+                        td= apt.specialization
+                        td= new Date(apt.appointment_date).toLocaleDateString()
+                        td= apt.appointment_time.substring(0, 5)
+                        td
+                          form(action=`/appointments/${apt.id}/cancel`, method='POST', style='display:inline')
+                            input(type='hidden', name='_csrf', value=csrfToken)
+                            button.btn.btn-sm.btn-danger(type='submit', onclick="return confirm('Are you sure you want to cancel this appointment?');") Cancel
+            else
+              p.text-muted You have no upcoming appointments.
+              a.btn.btn-outline-primary(href='/doctors') Book an Appointment
+
+        .card.shadow
+          .card-header.bg-secondary.text-white
+            h5.mb-0 Appointment History
+          .card-body
+            if appointmentHistory && appointmentHistory.length > 0
+              .table-responsive
+                table.table.table-sm.table-striped
+                  thead
+                    tr
+                      th Doctor
+                      th Date
+                      th Time
+                      th Status
+                  tbody
+                    each apt in appointmentHistory
+                      tr
+                        td= apt.doctor_name
+                        td= new Date(apt.appointment_date).toLocaleDateString()
+                        td= apt.appointment_time.substring(0, 5)
+                        td
+                          if apt.status === 'booked'
+                            span.badge.bg-success Booked
+                          else if apt.status === 'cancelled'
+                            span.badge.bg-danger Cancelled
+                          else
+                            span.badge.bg-secondary= apt.status
+            else
+              p.text-muted No past appointments.
+
+      // Sidebar: Patient Profile
+      .col-md-4
+        .card.shadow
+          .card-header.bg-info.text-white
+            h5.mb-0 Patient Profile
+          .card-body
+            form(action='/account/profile', method='POST')
+              input(type='hidden', name='_csrf', value=csrfToken)
+              .mb-3
+                label.form-label Email
+                input.form-control(type='email', value=user.email, disabled)
+              .mb-3
+                label.form-label Phone
+                input.form-control(type='text', value=user.phone, disabled)
+              .mb-3
+                label.form-label Date of Birth
+                - const dobFormatted = patient && patient.dob ? new Date(patient.dob).toISOString().split('T')[0] : ''
+                input.form-control(type='date', name='dob', value=dobFormatted)
+              .mb-3
+                label.form-label Gender
+                select.form-select(name='gender')
+                  option(value='') Select Gender
+                  option(value='Male', selected=patient&&patient.gender==='Male') Male
+                  option(value='Female', selected=patient&&patient.gender==='Female') Female
+                  option(value='Other', selected=patient&&patient.gender==='Other') Other
+              .mb-3
+                label.form-label Address
+                textarea.form-control(name='address', rows='3')= patient ? patient.address : ''
+              button.btn.btn-info.w-100(type='submit') Update Profile
