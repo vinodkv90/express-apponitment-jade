@@ -17,8 +17,11 @@ const routes = require('./routes');
 const app = express();
 
 // View Engine
+const expressLayouts = require('express-ejs-layouts');
+app.use(expressLayouts);
+app.set('layout', 'layout'); // default layout file
 app.set('views', path.join(__dirname, 'views'));
-app.set('view engine', 'pug');
+app.set('view engine', 'ejs');
 
 // Security Middlewares
 app.use(helmet({

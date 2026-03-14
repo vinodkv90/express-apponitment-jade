@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Hospital Care</title>
+  <link rel="stylesheet" href="/output.css">
+</head>
+<body class="bg-gray-50 flex flex-col min-h-screen pt-16 font-sans text-gray-900">
+  
+  <%- include('partials/navbar') %>
+  <%- include('partials/flash') %>
+  
+  <main class="flex-grow">
+    <%- body %>
+  </main>
+  
+  <footer class="bg-gray-800 border-t border-gray-700 py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-center text-gray-400 text-sm">
+        &copy; 2026 Hospital Care Application. Built with standard HTML, EJS, and Tailwind CSS v4.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

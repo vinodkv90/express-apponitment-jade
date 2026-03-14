@@ -1,0 +1,110 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="mb-6">
+    <a href="/doctors" class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium text-sm transition-colors">
+      <svg class="mr-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+      Back to Doctors List
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <!-- Doctor Profile Card -->
+    <div class="lg:col-span-1">
+      <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+        <% if (doctor.profile_image) { %>
+          <img src="<%= doctor.profile_image %>" alt="<%= doctor.name %>" class="w-full h-64 object-cover object-center">
+        <% } else { %>
+          <div class="w-full h-64 bg-gray-100 flex items-center justify-center">
+            <span class="text-gray-400">No Image Available</span>
+          </div>
+        <% } %>
+        <div class="p-6">
+          <h2 class="text-2xl font-bold text-gray-900 mb-1"><%= doctor.name %></h2>
+          <p class="text-blue-600 font-medium mb-4"><%= doctor.specialization %></p>
+          
+          <div class="border-t border-gray-100 pt-4 space-y-3">
+            <div class="flex justify-between">
+              <span class="text-gray-500">Experience</span>
+              <span class="font-medium text-gray-900"><%= doctor.experience %> years</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-500">Consultation Fee</span>
+              <span class="font-medium text-gray-900">$<%= doctor.consultation_fee %></span>
+            </div>
+          </div>
+
+          <% if (doctor.bio) { %>
+            <div class="border-t border-gray-100 mt-4 pt-4">
+              <h3 class="text-sm font-bold text-gray-900 uppercase tracking-wide mb-2">About</h3>
+              <p class="text-gray-600 text-sm leading-relaxed"><%= doctor.bio %></p>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Booking Section -->
+    <div class="lg:col-span-2">
+      <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+        <div class="bg-blue-600 px-6 py-4">
+          <h3 class="text-lg font-medium text-white">Book an Appointment</h3>
+        </div>
+        <div class="p-6">
+          <!-- Date Selection Form -->
+          <form action="/doctors/<%= doctor.id %>" method="GET" class="mb-8">
+            <label for="date" class="block text-sm font-medium text-gray-700 mb-2">Select Date</label>
+            <div class="flex space-x-3">
+              <input type="date" id="date" name="date" value="<%= selectedDate %>" min="<%= new Date().toISOString().split('T')[0] %>" required class="flex-1 focus:ring-blue-500 focus:border-blue-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md border px-3 py-2">
+              <button type="submit" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-gray-800 hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900">
+                View Slots
+              </button>
+            </div>
+          </form>
+
+          <hr class="border-gray-200 mb-6">
+
+          <!-- Time Slots Form -->
+          <% if (availableSlots && availableSlots.length > 0) { %>
+            <h4 class="text-md font-medium text-gray-900 mb-4">Available Slots for <%= new Date(selectedDate).toLocaleDateString() %></h4>
+            <form action="/appointments/book" method="POST">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <input type="hidden" name="doctorId" value="<%= doctor.id %>">
+              <input type="hidden" name="date" value="<%= selectedDate %>">
+              
+              <div class="grid grid-cols-3 sm:grid-cols-4 gap-3 mb-6">
+                <% availableSlots.forEach((slot, index) => { %>
+                  <div>
+                    <input type="radio" name="time" id="slot-<%= index %>" value="<%= slot %>" required class="peer sr-only">
+                    <label for="slot-<%= index %>" class="flex items-center justify-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 peer-checked:bg-blue-50 peer-checked:text-blue-700 peer-checked:border-blue-500 cursor-pointer transition-all">
+                      <%= slot.substring(0, 5) %>
+                    </label>
+                  </div>
+                <% }) %>
+              </div>
+
+              <% if (user) { %>
+                <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+                  Confirm Booking
+                </button>
+              <% } else { %>
+                <a href="/auth/login" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-yellow-500 hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500 transition-colors">
+                  Login to Book
+                </a>
+              <% } %>
+            </form>
+          <% } else { %>
+            <div class="rounded-md bg-yellow-50 p-4">
+              <div class="flex">
+                <div class="flex-shrink-0">
+                  <svg class="h-5 w-5 text-yellow-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" /></svg>
+                </div>
+                <div class="ml-3">
+                  <h3 class="text-sm font-medium text-yellow-800">No slots available for the selected date. Please choose another date.</h3>
+                </div>
+              </div>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
