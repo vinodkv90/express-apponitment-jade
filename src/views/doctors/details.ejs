@@ -1,6 +1,6 @@
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+<div class="container-main section-spacing">
   <div class="mb-6">
-    <a href="/doctors" class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium text-sm transition-colors">
+    <a href="/doctors" class="inline-flex items-center text-primary hover:text-secondary font-medium text-sm transition-colors">
       <svg class="mr-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
       Back to Doctors List
     </a>
@@ -9,7 +9,7 @@
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
     <!-- Doctor Profile Card -->
     <div class="lg:col-span-1">
-      <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+      <div class="card">
         <% if (doctor.profile_image) { %>
           <img src="<%= doctor.profile_image %>" alt="<%= doctor.name %>" class="w-full h-64 object-cover object-center">
         <% } else { %>
@@ -18,23 +18,23 @@
           </div>
         <% } %>
         <div class="p-6">
-          <h2 class="text-2xl font-bold text-gray-900 mb-1"><%= doctor.name %></h2>
-          <p class="text-blue-600 font-medium mb-4"><%= doctor.specialization %></p>
+          <h2 class="title-section text-2xl mb-1"><%= doctor.name %></h2>
+          <p class="text-secondary font-bold mb-4"><%= doctor.specialization %></p>
           
           <div class="border-t border-gray-100 pt-4 space-y-3">
             <div class="flex justify-between">
-              <span class="text-gray-500">Experience</span>
-              <span class="font-medium text-gray-900"><%= doctor.experience %> years</span>
+              <span class="text-gray-600">Experience</span>
+              <span class="font-bold text-primary"><%= doctor.experience %> years</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-gray-500">Consultation Fee</span>
-              <span class="font-medium text-gray-900">$<%= doctor.consultation_fee %></span>
+              <span class="text-gray-600">Consultation Fee</span>
+              <span class="font-bold text-primary">$<%= doctor.consultation_fee %></span>
             </div>
           </div>
 
           <% if (doctor.bio) { %>
             <div class="border-t border-gray-100 mt-4 pt-4">
-              <h3 class="text-sm font-bold text-gray-900 uppercase tracking-wide mb-2">About</h3>
+              <h3 class="text-sm font-bold text-primary uppercase tracking-wide mb-2">About</h3>
               <p class="text-gray-600 text-sm leading-relaxed"><%= doctor.bio %></p>
             </div>
           <% } %>
@@ -44,8 +44,8 @@
 
     <!-- Booking Section -->
     <div class="lg:col-span-2">
-      <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-        <div class="bg-blue-600 px-6 py-4">
+      <div class="card">
+        <div class="bg-primary px-6 py-4">
           <h3 class="text-lg font-medium text-white">Book an Appointment</h3>
         </div>
         <div class="p-6">
@@ -53,8 +53,8 @@
           <form action="/doctors/<%= doctor.id %>" method="GET" class="mb-8">
             <label for="date" class="block text-sm font-medium text-gray-700 mb-2">Select Date</label>
             <div class="flex space-x-3">
-              <input type="date" id="date" name="date" value="<%= selectedDate %>" min="<%= new Date().toISOString().split('T')[0] %>" required class="flex-1 focus:ring-blue-500 focus:border-blue-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md border px-3 py-2">
-              <button type="submit" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-gray-800 hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900">
+              <input type="date" id="date" name="date" value="<%= selectedDate %>" min="<%= new Date().toISOString().split('T')[0] %>" required class="flex-1 focus:ring-primary focus:border-primary block w-full shadow-sm sm:text-sm border-gray-300 rounded-md border px-3 py-2">
+              <button type="submit" class="btn btn-secondary">
                 View Slots
               </button>
             </div>
@@ -64,7 +64,7 @@
 
           <!-- Time Slots Form -->
           <% if (availableSlots && availableSlots.length > 0) { %>
-            <h4 class="text-md font-medium text-gray-900 mb-4">Available Slots for <%= new Date(selectedDate).toLocaleDateString() %></h4>
+            <h4 class="text-md font-medium text-primary mb-4">Available Slots for <%= new Date(selectedDate).toLocaleDateString() %></h4>
             <form action="/appointments/book" method="POST">
               <input type="hidden" name="_csrf" value="<%= csrfToken %>">
               <input type="hidden" name="doctorId" value="<%= doctor.id %>">
@@ -74,7 +74,7 @@
                 <% availableSlots.forEach((slot, index) => { %>
                   <div>
                     <input type="radio" name="time" id="slot-<%= index %>" value="<%= slot %>" required class="peer sr-only">
-                    <label for="slot-<%= index %>" class="flex items-center justify-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 peer-checked:bg-blue-50 peer-checked:text-blue-700 peer-checked:border-blue-500 cursor-pointer transition-all">
+                    <label for="slot-<%= index %>" class="flex items-center justify-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-light peer-checked:bg-primary peer-checked:text-white peer-checked:border-primary cursor-pointer transition-all">
                       <%= slot.substring(0, 5) %>
                     </label>
                   </div>
@@ -82,11 +82,11 @@
               </div>
 
               <% if (user) { %>
-                <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+                <button type="submit" class="btn btn-primary btn-lg btn-full">
                   Confirm Booking
                 </button>
               <% } else { %>
-                <a href="/auth/login" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-yellow-500 hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500 transition-colors">
+                <a href="/auth/login" class="btn btn-accent btn-lg btn-full text-center">
                   Login to Book
                 </a>
               <% } %>

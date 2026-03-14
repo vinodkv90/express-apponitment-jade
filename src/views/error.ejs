@@ -1,10 +1,10 @@
-<div class="max-w-2xl mx-auto mt-16 px-4">
-  <div class="bg-white rounded-lg shadow-lg border border-red-100 overflow-hidden">
+<div class="container-main section-spacing">
+  <div class="card max-w-2xl mx-auto border-danger overflow-hidden">
     <div class="p-6 sm:p-10">
-      <div class="flex items-center justify-center w-16 h-16 bg-red-100 rounded-full mx-auto mb-6">
-        <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+      <div class="flex items-center justify-center w-16 h-16 bg-accent rounded-full mx-auto mb-6">
+        <svg class="w-8 h-8 text-danger" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
       </div>
-      <h1 class="text-3xl font-extrabold text-center text-gray-900 mb-2">Something went wrong</h1>
+      <h1 class="title-section text-center text-gray-900 mb-2">Something went wrong</h1>
       <p class="text-center text-gray-600 mb-8"><%= message || 'An unexpected error occurred.' %></p>
       
       <% if (locals.error && error.stack) { %>
@@ -14,7 +14,7 @@
       <% } %>
       
       <div class="text-center">
-        <a href="/" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 md:text-lg">
+        <a href="/" class="btn btn-primary btn-lg">
           Return to Home
         </a>
       </div>

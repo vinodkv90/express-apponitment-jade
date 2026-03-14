@@ -1,5 +1,5 @@
-<nav class="bg-blue-600 shadow-md fixed w-full z-40 top-0">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<nav class="bg-primary shadow-md fixed w-full z-40 top-0">
+  <div class="container-main">
     <div class="flex items-center justify-between h-16">
       <div class="flex items-center">
         <a href="/" class="flex-shrink-0 text-white font-bold text-xl tracking-wide w-[64px]">
@@ -7,26 +7,26 @@
         </a>
         <div class="hidden md:block">
           <div class="ml-10 flex items-baseline space-x-4">
-            <a href="/" class="text-white hover:bg-blue-500 px-3 py-2 rounded-md font-medium transition-colors">Home</a>
-            <a href="/doctors" class="text-white hover:bg-blue-500 px-3 py-2 rounded-md font-medium transition-colors">Find a Doctor</a>
+            <a href="/" class="text-white hover:text-secondary px-3 py-2 rounded-md font-medium transition-colors">Home</a>
+            <a href="/doctors" class="text-white hover:text-secondary px-3 py-2 rounded-md font-medium transition-colors">Find a Doctor</a>
           </div>
         </div>
       </div>
       <div class="hidden md:block">
         <div class="ml-4 flex items-center md:ml-6 space-x-4">
           <% if (user) { %>
-            <a href="/account/dashboard" class="text-white hover:bg-blue-500 px-3 py-2 rounded-md font-medium transition-colors">Dashboard</a>
-            <a href="/auth/logout" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md font-medium transition-colors shadow-sm">Logout</a>
+            <a href="/account/dashboard" class="text-white hover:text-secondary px-3 py-2 rounded-md font-medium transition-colors">Dashboard</a>
+            <a href="/auth/logout" class="btn btn-danger">Logout</a>
           <% } else { %>
-            <a href="/auth/login" class="text-blue-100 hover:text-white px-3 py-2 rounded-md font-medium transition-colors">Login</a>
-            <a href="/auth/register" class="bg-white text-blue-600 hover:bg-blue-50 px-4 py-2 rounded-md font-medium transition-colors shadow-sm">Register</a>
+            <a href="/auth/login" class="text-light hover:text-white px-3 py-2 rounded-md font-medium transition-colors">Login</a>
+            <a href="/auth/register" class="btn btn-secondary">Register</a>
           <% } %>
         </div>
       </div>
       
       <!-- Mobile menu button -->
       <div class="-mr-2 flex md:hidden">
-        <button type="button" class="bg-blue-600 inline-flex items-center justify-center p-2 rounded-md text-white hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-blue-600 focus:ring-white" aria-controls="mobile-menu" aria-expanded="false" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+        <button type="button" class="bg-primary inline-flex items-center justify-center p-2 rounded-md text-white hover:bg-[#00545c] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-primary focus:ring-white" aria-controls="mobile-menu" aria-expanded="false" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
           <span class="sr-only">Open main menu</span>
           <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -37,16 +37,16 @@
   </div>
 
   <!-- Mobile menu -->
-  <div class="hidden md:hidden" id="mobile-menu">
+  <div class="hidden md:hidden bg-primary shadow-inner" id="mobile-menu">
     <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-      <a href="/" class="text-white hover:bg-blue-500 block px-3 py-2 rounded-md text-base font-medium">Home</a>
-      <a href="/doctors" class="text-white hover:bg-blue-500 block px-3 py-2 rounded-md text-base font-medium">Find a Doctor</a>
+      <a href="/" class="text-white hover:bg-[#00545c] block px-3 py-2 rounded-md text-base font-medium">Home</a>
+      <a href="/doctors" class="text-white hover:bg-[#00545c] block px-3 py-2 rounded-md text-base font-medium">Find a Doctor</a>
       <% if (user) { %>
-        <a href="/account/dashboard" class="text-white hover:bg-blue-500 block px-3 py-2 rounded-md text-base font-medium">Dashboard</a>
-        <a href="/auth/logout" class="text-red-300 hover:text-red-100 block px-3 py-2 rounded-md text-base font-medium">Logout</a>
+        <a href="/account/dashboard" class="text-white hover:bg-[#00545c] block px-3 py-2 rounded-md text-base font-medium">Dashboard</a>
+        <a href="/auth/logout" class="text-danger hover:text-white block px-3 py-2 rounded-md text-base font-medium">Logout</a>
       <% } else { %>
-        <a href="/auth/login" class="text-white hover:bg-blue-500 block px-3 py-2 rounded-md text-base font-medium">Login</a>
-        <a href="/auth/register" class="text-blue-200 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Register</a>
+        <a href="/auth/login" class="text-white hover:bg-[#00545c] block px-3 py-2 rounded-md text-base font-medium">Login</a>
+        <a href="/auth/register" class="text-secondary hover:text-white block px-3 py-2 rounded-md text-base font-medium">Register</a>
       <% } %>
     </div>
   </div>

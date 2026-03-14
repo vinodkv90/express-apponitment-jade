@@ -1,7 +1,7 @@
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+<div class="container-main section-spacing">
   <div class="md:flex md:items-center md:justify-between mb-8">
     <div class="flex-1 min-w-0">
-      <h2 class="text-2xl font-bold leading-7 text-gray-900 sm:text-3xl sm:truncate">Our Doctors</h2>
+      <h2 class="title-section sm:truncate text-primary">Our Doctors</h2>
     </div>
   </div>
 
@@ -17,7 +17,7 @@
         </div>
       </div>
       <div>
-        <button type="submit" class="w-full md:w-auto inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+        <button type="submit" class="btn lg:w-auto w-full btn-primary px-8 py-2">
           Search
         </button>
       </div>
@@ -27,7 +27,7 @@
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
     <% if (doctors && doctors.length > 0) { %>
       <% doctors.forEach(doc => { %>
-        <div class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden flex flex-col hover:shadow-md transition-shadow">
+        <div class="card flex flex-col">
           <% if (doc.profile_image) { %>
             <img src="<%= doc.profile_image %>" alt="<%= doc.name %>" class="w-full h-48 object-cover">
           <% } else { %>
@@ -36,15 +36,15 @@
             </div>
           <% } %>
           <div class="p-5 flex-1 flex flex-col">
-            <h3 class="text-lg font-bold text-gray-900"><%= doc.name %></h3>
-            <p class="text-sm text-blue-600 mb-3"><%= doc.specialization %></p>
-            <div class="mt-auto space-y-1 text-sm text-gray-500">
-              <p>Experience: <span class="text-gray-900 font-medium"><%= doc.experience %> years</span></p>
-              <p>Fee: <span class="text-gray-900 font-medium">$<%= doc.consultation_fee %></span></p>
+            <h3 class="title-card"><%= doc.name %></h3>
+            <p class="text-sm text-secondary font-medium mb-3"><%= doc.specialization %></p>
+            <div class="mt-auto space-y-1 text-sm text-gray-600">
+              <p>Experience: <span class="text-primary font-bold"><%= doc.experience %> years</span></p>
+              <p>Fee: <span class="text-primary font-bold">$<%= doc.consultation_fee %></span></p>
             </div>
           </div>
-          <div class="border-t border-gray-200 bg-gray-50 p-4">
-            <a href="/doctors/<%= doc.id %>" class="w-full inline-flex justify-center items-center px-4 py-2 border border-blue-600 shadow-sm text-sm font-medium rounded-md text-blue-600 bg-white hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+          <div class="border-t border-gray-200 bg-light p-4">
+            <a href="/doctors/<%= doc.id %>" class="btn btn-outline btn-full">
               Book Appointment
             </a>
           </div>
