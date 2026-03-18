@@ -9,40 +9,48 @@
 }
 
 body {
-    font-size: 14px;
-    font-family: 'League Spartan', sans-serif;
-    background-color: var(--color-light);
+  font-size: 14px;
+  font-family: 'League Spartan', sans-serif;
+  background-color: var(--color-light);
 }
 
-h1, h2, h3, h4, h5, h6 {
-    font-family: 'Montserrat', sans-serif;
-    color: var(--color-primary);
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--color-primary);
 }
 
 .fascinate {
-    font-family: 'Fascinate', sans-serif;
+  font-family: 'Fascinate', sans-serif;
 }
 
 @layer components {
   /* ==========================================================
      Button System & Variants (Premium UI)
      ========================================================== */
-  
+
   /* Base Button */
   .btn {
     @apply relative inline-flex justify-center items-center px-4 py-2 border-2 border-transparent rounded-lg shadow-sm text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 transition-all duration-300 ease-out cursor-pointer active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed disabled:active:scale-100 overflow-hidden;
   }
-  
+
   /* Button Sizes */
   .btn-xs {
     @apply px-2.5 py-1.5 text-xs rounded-md;
   }
+
   .btn-sm {
     @apply px-3 py-2 text-sm leading-4;
   }
+
   .btn-lg {
     @apply px-8 py-3 text-base md:py-4 md:text-lg md:px-10 rounded-xl;
   }
+
   .btn-xl {
     @apply px-10 py-4 text-lg md:text-xl font-bold rounded-2xl;
   }
@@ -51,18 +59,23 @@ h1, h2, h3, h4, h5, h6 {
   .btn-primary {
     @apply text-white bg-primary hover:bg-[#00545c] focus:ring-primary shadow-md hover:shadow-lg disabled:hover:bg-primary disabled:hover:shadow-sm;
   }
+
   .btn-secondary {
     @apply text-primary bg-secondary hover:bg-[#6ca49e] focus:ring-secondary shadow-md hover:shadow-lg disabled:hover:bg-secondary disabled:hover:shadow-sm;
   }
+
   .btn-accent {
     @apply text-primary bg-accent hover:bg-[#d6b9af] focus:ring-accent shadow-sm hover:shadow-md disabled:hover:bg-accent disabled:hover:shadow-sm;
   }
+
   .btn-danger {
     @apply text-white bg-danger hover:bg-[#c27f66] focus:ring-danger shadow-md hover:shadow-lg disabled:hover:bg-danger disabled:hover:shadow-sm;
   }
+
   .btn-light {
     @apply text-primary bg-light hover:bg-[#dbe9ed] focus:ring-light border-gray-200 shadow-sm hover:shadow-md border-transparent;
   }
+
   .btn-dark {
     @apply text-white bg-gray-900 hover:bg-gray-800 focus:ring-gray-900 shadow-md hover:shadow-lg;
   }
@@ -71,9 +84,11 @@ h1, h2, h3, h4, h5, h6 {
   .btn-outline {
     @apply text-primary bg-transparent border-primary hover:bg-primary hover:text-white focus:ring-primary shadow-none disabled:hover:bg-transparent disabled:hover:text-primary;
   }
+
   .btn-outline-danger {
     @apply text-danger bg-transparent border-danger hover:bg-danger hover:text-white focus:ring-danger shadow-none;
   }
+
   .btn-outline-dark {
     @apply text-gray-900 bg-transparent border-gray-900 hover:bg-gray-900 hover:text-white focus:ring-gray-900 shadow-none;
   }
@@ -82,10 +97,11 @@ h1, h2, h3, h4, h5, h6 {
   .btn-soft {
     @apply text-primary bg-primary/10 hover:bg-primary/20 focus:ring-primary shadow-none;
   }
+
   .btn-ghost {
     @apply text-primary bg-transparent shadow-none hover:bg-primary/10 focus:ring-primary border-transparent;
   }
-  
+
   /* State & Utilities */
   .btn-full {
     @apply w-full flex justify-center;
@@ -93,11 +109,15 @@ h1, h2, h3, h4, h5, h6 {
 
   /* Typography */
   .title-main {
-    @apply text-4xl tracking-tight font-extrabold text-primary sm:text-5xl md:text-6xl fascinate;
+    @apply text-2xl tracking-tight font-extrabold text-primary sm:text-5xl md:text-6xl;
+    font-family: 'Fascinate', sans-serif;
   }
+
   .title-section {
-    @apply text-3xl font-extrabold tracking-tight text-primary sm:text-4xl fascinate;
+    @apply text-lg font-extrabold tracking-tight text-primary sm:text-4xl;
+    font-family: 'Fascinate', sans-serif;
   }
+
   .title-card {
     @apply text-xl font-bold text-primary;
   }
@@ -106,9 +126,11 @@ h1, h2, h3, h4, h5, h6 {
   .section-spacing {
     @apply py-12 sm:py-16 lg:py-24;
   }
+
   .container-main {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
+
   .card {
     @apply bg-white rounded-lg shadow-sm border border-secondary overflow-hidden hover:shadow-lg transition-shadow duration-300;
   }
